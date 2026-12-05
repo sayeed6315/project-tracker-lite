@@ -12,6 +12,9 @@ jobs:
     name: Test and Build
     runs-on: ubuntu-latest
 
+    env:
+       MONGODB_URI: ${{ secrets.MONGODB_URI }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
