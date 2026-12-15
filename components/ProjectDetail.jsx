@@ -1,14 +1,7 @@
-<<<<<<< HEAD
-"use client";
-
-import { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
-=======
 'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
->>>>>>> 0dca377 (Changes done)
 import {
   ArrowLeft,
   CalendarDays,
@@ -20,11 +13,6 @@ import {
   Save,
   MoreVertical,
   CheckCircle2,
-<<<<<<< HEAD
-  Bot,
-  Send,
-=======
->>>>>>> 0dca377 (Changes done)
   Clock3,
   Flag,
   Briefcase,
@@ -35,27 +23,6 @@ import {
   Rocket,
   BarChart3,
   Palette,
-<<<<<<< HEAD
-} from "lucide-react";
-import AppShell from "./AppShell";
-import {
-  getProjectStatus,
-  getProjectProgress,
-  DEFAULT_PROJECT_ICON,
-} from "./projectData";
-import { useWorkspace } from "@/context/WorkspaceContext";
-import ConfirmDialog from "./ConfirmDialog";
-
-const projectIconOptions = [
-  ["briefcase", Briefcase, "Business"],
-  ["smartphone", Smartphone, "Mobile"],
-  ["graduation", GraduationCap, "Education"],
-  ["wallet", Wallet, "Finance"],
-  ["code", Code2, "Code"],
-  ["rocket", Rocket, "Launch"],
-  ["chart", BarChart3, "Analytics"],
-  ["palette", Palette, "Design"],
-=======
 } from 'lucide-react';
 import AppShell from './AppShell';
 import { getProjectStatus, getProjectProgress, DEFAULT_PROJECT_ICON } from './projectData';
@@ -73,40 +40,10 @@ const projectIconOptions = [
   ['rocket', Rocket, 'Launch'],
   ['chart', BarChart3, 'Analytics'],
   ['palette', Palette, 'Design'],
->>>>>>> 0dca377 (Changes done)
 ];
 
 const prettyDate = (value) =>
   value
-<<<<<<< HEAD
-    ? new Date(`${value}T00:00:00`).toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      })
-    : "Not set";
-
-export default function ProjectDetail({ projectId }) {
-  const { projects, setProjects, loading } = useWorkspace();
-  const [tab, setTab] = useState("Overview");
-  const [showAddTask, setShowAddTask] = useState(false);
-  const [taskTitle, setTaskTitle] = useState("");
-  const [taskDue, setTaskDue] = useState("");
-  const [editing, setEditing] = useState(false);
-  const [editName, setEditName] = useState("");
-  const [editDescription, setEditDescription] = useState("");
-  const [editDueDate, setEditDueDate] = useState("");
-  const [editIcon, setEditIcon] = useState(DEFAULT_PROJECT_ICON);
-  const [editPriority, setEditPriority] = useState("Medium");
-  const [assistantMessage, setAssistantMessage] = useState("");
-  const [assistantNotice, setAssistantNotice] = useState("");
-  const [assistantMessages, setAssistantMessages] = useState([]);
-  const [assistantBusy, setAssistantBusy] = useState(false);
-  const [assistantConnection, setAssistantConnection] = useState({
-    status: "checking",
-    message: "Checking AI connection...",
-  });
-=======
     ? new Date(`${value}T00:00:00`).toLocaleDateString('en-IN', {
         day: 'numeric',
         month: 'short',
@@ -134,7 +71,6 @@ export default function ProjectDetail({ projectId }) {
   const [generatorSaving, setGeneratorSaving] = useState(false);
   const [generatorNotice, setGeneratorNotice] = useState('');
   const [generatorSource, setGeneratorSource] = useState('');
->>>>>>> 0dca377 (Changes done)
   const [taskSaving, setTaskSaving] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleteBusy, setDeleteBusy] = useState(false);
@@ -142,56 +78,10 @@ export default function ProjectDetail({ projectId }) {
   const [taskDeleteBusy, setTaskDeleteBusy] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [menuTask, setMenuTask] = useState(null);
-<<<<<<< HEAD
-
-  // Check the OpenAI connection.
-  const checkAssistantConnection = useCallback(async () => {
-    setAssistantConnection({
-      status: "checking",
-      message: "Checking AI connection...",
-    });
-
-    try {
-      const response = await fetch("/api/ai/project-assistant");
-      const data = await response.json();
-
-      if (!response.ok || !data.connected) {
-        setAssistantConnection({
-          status: "disconnected",
-          message: data.message || "OpenAI API is not connected.",
-        });
-        return;
-      }
-
-      setAssistantConnection({
-        status: "connected",
-        message: `Connected to ${data.model}`,
-      });
-    } catch {
-      setAssistantConnection({
-        status: "disconnected",
-        message: "Unable to connect. Check your internet connection.",
-      });
-    }
-  }, []);
-
-  // Run the connection check when the AI Assistant tab opens.
-  useEffect(() => {
-    if (tab === "AI Assistant") {
-      checkAssistantConnection();
-    }
-  }, [tab, checkAssistantConnection]);
-
-  const project = projects.find((item) => item.id === projectId);
-  const tasks = project?.tasks || [];
-  const completed = tasks.filter(
-    (task) => task.status === "Done" || task.status === "Completed",
-=======
   const project = projects.find((item) => item.id === projectId);
   const tasks = project?.tasks || [];
   const completed = tasks.filter(
     (task) => task.status === 'Done' || task.status === 'Completed',
->>>>>>> 0dca377 (Changes done)
   ).length;
   const progress = getProjectProgress(tasks);
   const projectStatus = getProjectStatus(tasks);
@@ -206,34 +96,19 @@ export default function ProjectDetail({ projectId }) {
       updatedAt: new Date().toISOString(),
     };
 
-<<<<<<< HEAD
-    setProjects((current) =>
-      current.map((item) => (item.id === projectId ? optimistic : item)),
-    );
-
-    try {
-      const response = await fetch(`/api/projects/${projectId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-=======
     setProjects((current) => current.map((item) => (item.id === projectId ? optimistic : item)));
 
     try {
       const response = await fetch(`/api/projects/${projectId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
->>>>>>> 0dca377 (Changes done)
         body: JSON.stringify(changes),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-<<<<<<< HEAD
-        throw new Error(data.message || "Unable to save project.");
-=======
         throw new Error(data.message || 'Unable to save project.');
->>>>>>> 0dca377 (Changes done)
       }
 
       setProjects((current) =>
@@ -242,17 +117,9 @@ export default function ProjectDetail({ projectId }) {
 
       return true;
     } catch (error) {
-<<<<<<< HEAD
-      setProjects((current) =>
-        current.map((item) => (item.id === projectId ? previous : item)),
-      );
-
-      window.alert(error.message || "Unable to save project.");
-=======
       setProjects((current) => current.map((item) => (item.id === projectId ? previous : item)));
 
       window.alert(error.message || 'Unable to save project.');
->>>>>>> 0dca377 (Changes done)
       return false;
     }
   }
@@ -265,15 +132,9 @@ export default function ProjectDetail({ projectId }) {
     const newTask = {
       id: `task-${Date.now()}`,
       title: taskTitle.trim(),
-<<<<<<< HEAD
-      status: "To Do",
-      priority: "Medium",
-      assignee: "Sayeed Ahmed",
-=======
       status: 'To Do',
       priority: taskPriority,
       assignee: taskAssignee.trim(),
->>>>>>> 0dca377 (Changes done)
       dueDate: taskDue,
     };
 
@@ -281,43 +142,6 @@ export default function ProjectDetail({ projectId }) {
 
     setProjects((current) =>
       current.map((item) =>
-<<<<<<< HEAD
-        item.id === projectId
-          ? { ...item, tasks: [...(item.tasks || []), newTask] }
-          : item,
-      ),
-    );
-
-    setTaskTitle("");
-    setTaskDue("");
-    setShowAddTask(false);
-
-    updateProject({ tasks: [...tasks, newTask] }).finally(() =>
-      setTaskSaving(false),
-    );
-  }
-
-  function updateTask(taskId, changes) {
-    updateProject({
-      tasks: tasks.map((task) =>
-        task.id === taskId ? { ...task, ...changes } : task,
-      ),
-    });
-
-    setEditingTask(null);
-    setMenuTask(null);
-  }
-
-  function toggleTask(taskId) {
-    const task = tasks.find((item) => item.id === taskId);
-
-    updateTask(taskId, {
-      status:
-        task.status === "Done" || task.status === "Completed"
-          ? "To Do"
-          : "Done",
-    });
-=======
         item.id === projectId ? { ...item, tasks: [...(item.tasks || []), newTask] } : item,
       ),
     );
@@ -367,7 +191,6 @@ export default function ProjectDetail({ projectId }) {
       console.error('Failed to update task:', error);
       window.alert(error.message || 'Unable to save task. Please try again.');
     }
->>>>>>> 0dca377 (Changes done)
   }
 
   async function deleteTask() {
@@ -402,21 +225,12 @@ export default function ProjectDetail({ projectId }) {
 
   function beginEditProject() {
     setEditName(project.name);
-<<<<<<< HEAD
-    setEditDescription(project.description || "");
-    setEditDueDate(project.dueDate || "");
-    setEditIcon(project.icon || DEFAULT_PROJECT_ICON);
-    setEditPriority(project.priority || "Medium");
-    setEditing(true);
-    setTab("Overview");
-=======
     setEditDescription(project.description || '');
     setEditDueDate(project.dueDate || '');
     setEditIcon(project.icon || DEFAULT_PROJECT_ICON);
     setEditPriority(project.priority || 'Medium');
     setEditing(true);
     setTab('Overview');
->>>>>>> 0dca377 (Changes done)
   }
 
   async function deleteProject() {
@@ -424,67 +238,23 @@ export default function ProjectDetail({ projectId }) {
 
     try {
       const response = await fetch(`/api/projects/${projectId}`, {
-<<<<<<< HEAD
-        method: "DELETE",
-=======
         method: 'DELETE',
->>>>>>> 0dca377 (Changes done)
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-<<<<<<< HEAD
-        throw new Error(data.message || "Unable to delete project.");
-      }
-
-      window.location.href = "/projects";
-    } catch (error) {
-      window.alert(error.message || "Unable to delete project.");
-=======
         throw new Error(data.message || 'Unable to delete project.');
       }
 
       window.location.href = '/projects';
     } catch (error) {
       window.alert(error.message || 'Unable to delete project.');
->>>>>>> 0dca377 (Changes done)
       setDeleteBusy(false);
       setDeleteOpen(false);
     }
   }
 
-<<<<<<< HEAD
-  async function sendAssistantMessage(event) {
-    event.preventDefault();
-
-    const prompt = assistantMessage.trim();
-
-    if (
-      !prompt ||
-      assistantBusy ||
-      assistantConnection.status !== "connected"
-    ) {
-      return;
-    }
-
-    setAssistantMessage("");
-    setAssistantNotice("");
-
-    setAssistantMessages((current) => [
-      ...current,
-      { role: "user", content: prompt },
-    ]);
-
-    setAssistantBusy(true);
-
-    try {
-      const response = await fetch("/api/ai/project-assistant", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: prompt,
-=======
   async function generateProjectTasks(event) {
     event.preventDefault();
     if (generatorBusy) return;
@@ -499,35 +269,11 @@ export default function ProjectDetail({ projectId }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           description: generatorDescription.trim() || project.description || project.name,
->>>>>>> 0dca377 (Changes done)
           project: {
             name: project.name,
             description: project.description,
             priority: project.priority,
             dueDate: project.dueDate,
-<<<<<<< HEAD
-            tasks,
-          },
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "The assistant could not respond.");
-      }
-
-      setAssistantMessages((current) => [
-        ...current,
-        { role: "assistant", content: data.reply },
-      ]);
-    } catch (error) {
-      setAssistantNotice(
-        error.message || "Unable to contact the AI assistant.",
-      );
-    } finally {
-      setAssistantBusy(false);
-=======
             tasks: tasks.map((task) => ({
               title: task.title,
               status: task.status,
@@ -585,7 +331,6 @@ export default function ProjectDetail({ projectId }) {
       setGeneratorNotice(error.message || 'Unable to add generated tasks. Please try again.');
     } finally {
       setGeneratorSaving(false);
->>>>>>> 0dca377 (Changes done)
     }
   }
 
@@ -626,27 +371,12 @@ export default function ProjectDetail({ projectId }) {
           <div className="detail-title-line">
             <h1>{project.name}</h1>
 
-<<<<<<< HEAD
-            <span
-              className={`status project-status-large status-${projectStatus.toLowerCase().replaceAll(" ", "-")}`}
-            >
-              {projectStatus}
-            </span>
-=======
             <StatusBadge status={projectStatus} className="status project-status-large" />
->>>>>>> 0dca377 (Changes done)
           </div>
         </div>
 
         <div className="detail-header-actions">
-<<<<<<< HEAD
-          <button
-            className="outline-button button-with-icon"
-            onClick={beginEditProject}
-          >
-=======
           <button className="outline-button button-with-icon" onClick={beginEditProject}>
->>>>>>> 0dca377 (Changes done)
             <Pencil size={15} /> Edit Project
           </button>
 
@@ -660,35 +390,20 @@ export default function ProjectDetail({ projectId }) {
       </header>
 
       <div className="detail-tabs" role="tablist" aria-label="Project sections">
-<<<<<<< HEAD
-        {["Overview", "Tasks", "AI Assistant"].map((item) => (
-=======
         {['Overview', 'Tasks', 'AI Assistant'].map((item) => (
->>>>>>> 0dca377 (Changes done)
           <button
             key={item}
             role="tab"
             aria-selected={tab === item}
-<<<<<<< HEAD
-            className={tab === item ? "detail-tab active" : "detail-tab"}
-            onClick={() => setTab(item)}
-          >
-            {item === "AI Assistant" && <Sparkles size={16} />} {item}
-=======
             className={tab === item ? 'detail-tab active' : 'detail-tab'}
             onClick={() => setTab(item)}
           >
             {item === 'AI Assistant' && <Sparkles size={16} />} {item}
->>>>>>> 0dca377 (Changes done)
           </button>
         ))}
       </div>
 
-<<<<<<< HEAD
-      {tab === "Overview" && (
-=======
       {tab === 'Overview' && (
->>>>>>> 0dca377 (Changes done)
         <div className="detail-grid">
           <section className="content-panel detail-main">
             <div className="section-heading">
@@ -702,15 +417,7 @@ export default function ProjectDetail({ projectId }) {
               <form className="settings-form" onSubmit={saveProjectEdit}>
                 <label>
                   Project name
-<<<<<<< HEAD
-                  <input
-                    value={editName}
-                    onChange={(e) => setEditName(e.target.value)}
-                    required
-                  />
-=======
                   <input value={editName} onChange={(e) => setEditName(e.target.value)} required />
->>>>>>> 0dca377 (Changes done)
                 </label>
 
                 <label>
@@ -730,38 +437,22 @@ export default function ProjectDetail({ projectId }) {
                     role="group"
                     aria-label="Choose project priority"
                   >
-<<<<<<< HEAD
-                    {["Low", "Medium", "High"].map((level) => (
-                      <button
-                        key={level}
-                        type="button"
-                        className={`priority-choice priority-${level.toLowerCase()} ${editPriority === level ? "selected" : ""}`}
-=======
                     {['Low', 'Medium', 'High'].map((level) => (
                       <button
                         key={level}
                         type="button"
                         className={`priority-choice priority-${level.toLowerCase()} ${editPriority === level ? 'selected' : ''}`}
->>>>>>> 0dca377 (Changes done)
                         onClick={() => setEditPriority(level)}
                         aria-pressed={editPriority === level}
                       >
                         <span className="priority-choice-dot" />
                         <strong>{level}</strong>
                         <small>
-<<<<<<< HEAD
-                          {level === "Low"
-                            ? "Can wait"
-                            : level === "Medium"
-                              ? "Normal attention"
-                              : "Needs attention"}
-=======
                           {level === 'Low'
                             ? 'Can wait'
                             : level === 'Medium'
                               ? 'Normal attention'
                               : 'Needs attention'}
->>>>>>> 0dca377 (Changes done)
                         </small>
                       </button>
                     ))}
@@ -776,11 +467,7 @@ export default function ProjectDetail({ projectId }) {
                       <button
                         key={value}
                         type="button"
-<<<<<<< HEAD
-                        className={`project-icon-option ${editIcon === value ? "selected" : ""}`}
-=======
                         className={`project-icon-option ${editIcon === value ? 'selected' : ''}`}
->>>>>>> 0dca377 (Changes done)
                         onClick={() => setEditIcon(value)}
                         aria-label={label}
                         title={label}
@@ -836,41 +523,23 @@ export default function ProjectDetail({ projectId }) {
                     <small>
                       <Clock3 size={14} /> Last Updated
                     </small>
-<<<<<<< HEAD
-                    <strong>
-                      {prettyDate(project.updatedAt || project.createdAt)}
-                    </strong>
-                  </div>
-
-                  <div
-                    className={`date-item priority-item priority-${(project.priority || "Medium").toLowerCase()}`}
-=======
                     <strong>{prettyDate(project.updatedAt || project.createdAt)}</strong>
                   </div>
 
                   <div
                     className={`date-item priority-item priority-${(project.priority || 'Medium').toLowerCase()}`}
->>>>>>> 0dca377 (Changes done)
                   >
                     <small>
                       <Flag size={14} /> Priority
                     </small>
-<<<<<<< HEAD
-                    <strong>{project.priority || "Medium"}</strong>
-=======
                     <strong>{project.priority || 'Medium'}</strong>
->>>>>>> 0dca377 (Changes done)
                   </div>
                 </div>
 
                 <div className="project-description-block">
                   <h3>Description</h3>
                   <p className="detail-description">
-<<<<<<< HEAD
-                    {project.description || "No description added yet."}
-=======
                     {project.description || 'No description added yet.'}
->>>>>>> 0dca377 (Changes done)
                   </p>
                 </div>
               </>
@@ -896,11 +565,7 @@ export default function ProjectDetail({ projectId }) {
         </div>
       )}
 
-<<<<<<< HEAD
-      {tab === "Tasks" && (
-=======
       {tab === 'Tasks' && (
->>>>>>> 0dca377 (Changes done)
         <section className="content-panel tasks-reference-panel">
           <div className="tasks-title-row">
             <div>
@@ -928,13 +593,6 @@ export default function ProjectDetail({ projectId }) {
             </button>
           </div>
 
-<<<<<<< HEAD
-          {showAddTask && (
-            <form
-              className="task-add-form task-add-reference task-add-panel"
-              onSubmit={addTask}
-            >
-=======
           {tasks.length > 0 && !showAddTask && (
             <div className="task-table-head" aria-hidden="true">
               <span />
@@ -949,7 +607,6 @@ export default function ProjectDetail({ projectId }) {
 
           {showAddTask && (
             <form className="task-add-form task-add-reference task-add-panel" onSubmit={addTask}>
->>>>>>> 0dca377 (Changes done)
               <label>
                 Task name
                 <input
@@ -972,13 +629,6 @@ export default function ProjectDetail({ projectId }) {
                 />
               </label>
 
-<<<<<<< HEAD
-              <div className="form-actions">
-                <button
-                  className="primary-button button-with-icon"
-                  type="submit"
-                >
-=======
               <label>
                 Priority
                 <select value={taskPriority} onChange={(e) => setTaskPriority(e.target.value)}>
@@ -1000,7 +650,6 @@ export default function ProjectDetail({ projectId }) {
 
               <div className="form-actions">
                 <button className="primary-button button-with-icon" type="submit">
->>>>>>> 0dca377 (Changes done)
                   <Plus size={16} /> Add Task
                 </button>
 
@@ -1009,13 +658,8 @@ export default function ProjectDetail({ projectId }) {
                   type="button"
                   onClick={() => {
                     setShowAddTask(false);
-<<<<<<< HEAD
-                    setTaskTitle("");
-                    setTaskDue("");
-=======
                     setTaskTitle('');
                     setTaskDue('');
->>>>>>> 0dca377 (Changes done)
                   }}
                 >
                   Cancel
@@ -1024,30 +668,10 @@ export default function ProjectDetail({ projectId }) {
             </form>
           )}
 
-<<<<<<< HEAD
-          {taskSaving && (
-            <p className="muted save-status" role="status">
-              Saving task…
-            </p>
-          )}
-
-=======
->>>>>>> 0dca377 (Changes done)
           <div className="task-list task-reference-list">
             {tasks.map((task) => (
               <div className="task-row task-reference-row" key={task.id}>
                 <button
-<<<<<<< HEAD
-                  className="task-check"
-                  aria-label={
-                    task.status === "Done"
-                      ? "Mark task to do"
-                      : "Mark task done"
-                  }
-                  onClick={() => toggleTask(task.id)}
-                >
-                  {task.status === "Done" || task.status === "Completed" ? (
-=======
                   type="button"
                   className={`task-check ${task.status === 'Done' || task.status === 'Completed' ? 'is-complete' : ''}`}
                   aria-pressed={task.status === 'Done' || task.status === 'Completed'}
@@ -1064,7 +688,6 @@ export default function ProjectDetail({ projectId }) {
                   }
                 >
                   {task.status === 'Done' || task.status === 'Completed' ? (
->>>>>>> 0dca377 (Changes done)
                     <CheckCircle2 size={20} />
                   ) : (
                     <Circle size={20} />
@@ -1073,21 +696,14 @@ export default function ProjectDetail({ projectId }) {
 
                 {editingTask?.id === task.id ? (
                   <form
-<<<<<<< HEAD
-                    className="task-edit-form"
-=======
                     className="task-edit-form task-edit-compact"
->>>>>>> 0dca377 (Changes done)
                     onSubmit={(event) => {
                       event.preventDefault();
                       updateTask(task.id, {
                         title: editingTask.title.trim(),
                         dueDate: editingTask.dueDate,
-<<<<<<< HEAD
-=======
                         priority: editingTask.priority,
                         assignee: editingTask.assignee,
->>>>>>> 0dca377 (Changes done)
                       });
                     }}
                   >
@@ -1109,11 +725,7 @@ export default function ProjectDetail({ projectId }) {
                       Due date
                       <input
                         type="date"
-<<<<<<< HEAD
-                        value={editingTask.dueDate || ""}
-=======
                         value={editingTask.dueDate || ''}
->>>>>>> 0dca377 (Changes done)
                         onChange={(e) =>
                           setEditingTask({
                             ...editingTask,
@@ -1123,8 +735,6 @@ export default function ProjectDetail({ projectId }) {
                       />
                     </label>
 
-<<<<<<< HEAD
-=======
                     <label>
                       Priority
                       <select
@@ -1157,7 +767,6 @@ export default function ProjectDetail({ projectId }) {
                       />
                     </label>
 
->>>>>>> 0dca377 (Changes done)
                     <div className="form-actions">
                       <button className="primary-button" type="submit">
                         Save Changes
@@ -1177,78 +786,13 @@ export default function ProjectDetail({ projectId }) {
                     <div className="task-copy">
                       <strong
                         className={
-<<<<<<< HEAD
-                          task.status === "Done" || task.status === "Completed"
-                            ? "task-done"
-                            : ""
-=======
                           task.status === 'Done' || task.status === 'Completed' ? 'task-done' : ''
->>>>>>> 0dca377 (Changes done)
                         }
                       >
                         {task.title}
                       </strong>
                     </div>
 
-<<<<<<< HEAD
-                    <select
-                      aria-label={`Status for ${task.title}`}
-                      className={`task-status-select task-status-${(task.status || "To Do").toLowerCase().replaceAll(" ", "-")}`}
-                      value={task.status === "Completed" ? "Done" : task.status}
-                      onChange={(e) =>
-                        updateTask(task.id, { status: e.target.value })
-                      }
-                    >
-                      <option>To Do</option>
-                      <option>In Progress</option>
-                      <option>Done</option>
-                    </select>
-
-                    <time className="task-due-date">
-                      {prettyDate(task.dueDate)}
-                    </time>
-                  </>
-                )}
-
-                <div className="task-menu-wrap">
-                  <button
-                    className="icon-button task-menu-button"
-                    aria-label="Task options"
-                    onClick={() =>
-                      setMenuTask(menuTask === task.id ? null : task.id)
-                    }
-                  >
-                    <MoreVertical size={19} />
-                  </button>
-
-                  {menuTask === task.id && (
-                    <div className="task-menu">
-                      <button
-                        onClick={() => {
-                          setEditingTask({
-                            id: task.id,
-                            title: task.title,
-                            dueDate: task.dueDate || "",
-                          });
-                          setMenuTask(null);
-                        }}
-                      >
-                        <Pencil size={14} /> Edit Task
-                      </button>
-
-                      <button
-                        className="danger"
-                        onClick={() => {
-                          setTaskToDelete(task);
-                          setMenuTask(null);
-                        }}
-                      >
-                        <Trash2 size={14} /> Delete Task
-                      </button>
-                    </div>
-                  )}
-                </div>
-=======
                     <PriorityBadge priority={task.priority || 'Medium'} />
 
                     <select
@@ -1311,19 +855,12 @@ export default function ProjectDetail({ projectId }) {
                     )}
                   </div>
                 )}
->>>>>>> 0dca377 (Changes done)
               </div>
             ))}
           </div>
 
           {!tasks.length && (
-<<<<<<< HEAD
-            <p className="empty-state">
-              No tasks yet. Click Add Task to create your first task.
-            </p>
-=======
             <p className="empty-state">No tasks yet. Click Add Task to create your first task.</p>
->>>>>>> 0dca377 (Changes done)
           )}
         </section>
       )}
@@ -1334,11 +871,7 @@ export default function ProjectDetail({ projectId }) {
         description={
           taskToDelete
             ? `“${taskToDelete.title}” will be permanently deleted. This action cannot be undone.`
-<<<<<<< HEAD
-            : "This task will be permanently deleted."
-=======
             : 'This task will be permanently deleted.'
->>>>>>> 0dca377 (Changes done)
         }
         confirmLabel="Delete task"
         destructive
@@ -1358,120 +891,6 @@ export default function ProjectDetail({ projectId }) {
         onConfirm={deleteProject}
       />
 
-<<<<<<< HEAD
-      {tab === "AI Assistant" && (
-        <section className="content-panel assistant-reference-panel assistant-simple">
-          <div className="assistant-welcome">
-            <span className="assistant-avatar">
-              <Bot size={24} />
-            </span>
-
-            <div>
-              <h2>Project AI Assistant</h2>
-              <p className="muted">
-                Ask questions about this project's tasks, progress and next
-                steps.
-              </p>
-            </div>
-          </div>
-
-          <div className="assistant-connection-status">
-            <span>
-              {assistantConnection.status === "checking"
-                ? "Checking connection..."
-                : assistantConnection.status === "connected"
-                  ? assistantConnection.message
-                  : "OpenAI API disconnected"}
-            </span>
-
-            {assistantConnection.status === "disconnected" && (
-              <button
-                type="button"
-                className="outline-button"
-                onClick={checkAssistantConnection}
-              >
-                Retry
-              </button>
-            )}
-          </div>
-
-          {assistantConnection.status === "disconnected" && (
-            <p className="assistant-future-note" role="status">
-              {assistantConnection.message}
-            </p>
-          )}
-
-          {!assistantMessages.length && (
-            <div className="assistant-suggestions">
-              {[
-                "Summarize this project",
-                "Analyze project progress",
-                "Suggest my next tasks",
-                "Identify possible delays",
-              ].map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  disabled={assistantConnection.status !== "connected"}
-                  onClick={() => setAssistantMessage(prompt)}
-                >
-                  {prompt}
-                </button>
-              ))}
-            </div>
-          )}
-
-          <div className="assistant-conversation" aria-live="polite">
-            {assistantMessages.map((message, index) => (
-              <div className={`assistant-message ${message.role}`} key={index}>
-                <strong>{message.role === "user" ? "You" : "Assistant"}</strong>
-                <p>{message.content}</p>
-              </div>
-            ))}
-
-            {assistantBusy && <p className="muted">Thinking...</p>}
-          </div>
-
-          <form
-            className="assistant-input-placeholder"
-            onSubmit={sendAssistantMessage}
-          >
-            <input
-              value={assistantMessage}
-              onChange={(e) => {
-                setAssistantMessage(e.target.value);
-                setAssistantNotice("");
-              }}
-              placeholder={
-                assistantConnection.status === "connected"
-                  ? "Ask about this project..."
-                  : "Connect OpenAI API to start chatting"
-              }
-              aria-label="Message to project assistant"
-              disabled={
-                assistantConnection.status !== "connected" || assistantBusy
-              }
-            />
-
-            <button
-              type="submit"
-              aria-label="Send message"
-              disabled={
-                assistantConnection.status !== "connected" ||
-                assistantBusy ||
-                !assistantMessage.trim()
-              }
-            >
-              <Send size={17} />
-            </button>
-          </form>
-
-          {assistantNotice && (
-            <p className="assistant-future-note" role="status">
-              {assistantNotice}
-            </p>
-          )}
-=======
       {tab === 'AI Assistant' && (
         <section className="content-panel task-generator">
           <div className="task-generator-heading">
@@ -1567,13 +986,8 @@ export default function ProjectDetail({ projectId }) {
               </div>
             </div>
           )}
->>>>>>> 0dca377 (Changes done)
         </section>
       )}
     </AppShell>
   );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 0dca377 (Changes done)

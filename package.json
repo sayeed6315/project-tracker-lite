@@ -7,13 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-<<<<<<< HEAD
-    "test": "node --test tests/*.test.mjs"
-=======
     "test": "node --test tests/*.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
->>>>>>> 0dca377 (Changes done)
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
@@ -28,10 +24,6 @@
     "@eslint/eslintrc": "^3.3.7",
     "eslint": "^9.35.0",
     "eslint-config-next": "^15.5.6",
-<<<<<<< HEAD
-    "prettier": "^3.10.2"
-=======
     "prettier": "^3.10.3"
->>>>>>> 0dca377 (Changes done)
   }
 }
