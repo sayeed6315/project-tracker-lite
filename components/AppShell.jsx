@@ -1,7 +1,14 @@
+<<<<<<< HEAD
 "use client";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+=======
+'use client';
+
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+>>>>>>> 0dca377 (Changes done)
 import {
   LayoutDashboard,
   FolderKanban,
@@ -10,6 +17,7 @@ import {
   ChevronLeft,
   ChevronRight,
   LogOut,
+<<<<<<< HEAD
 } from "lucide-react";
 import { announceAuthChange, useWorkspace } from "@/context/WorkspaceContext";
 import ConfirmDialog from "./ConfirmDialog";
@@ -24,6 +32,23 @@ export default function AppShell({ active, children }) {
       ? Boolean(window.__projectTrackerLastSidebarCollapsed)
       : false,
   );
+=======
+  Menu,
+  X,
+} from 'lucide-react';
+import { announceAuthChange, useWorkspace } from '@/context/WorkspaceContext';
+import ConfirmDialog from './ConfirmDialog';
+
+export default function AppShell({ active, children }) {
+  const { user, refreshWorkspace, loading } = useWorkspace();
+  const name = user?.name || '';
+  const photo = user?.photo || '';
+  const email = user?.email || '';
+  const [collapsed, setCollapsed] = useState(() =>
+    typeof window !== 'undefined' ? Boolean(window.__projectTrackerLastSidebarCollapsed) : false,
+  );
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+>>>>>>> 0dca377 (Changes done)
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [logoutBusy, setLogoutBusy] = useState(false);
 
@@ -31,6 +56,7 @@ export default function AppShell({ active, children }) {
     if (!user?.id) return;
     window.__projectTrackerSidebarByUser ||= {};
     const saved = window.__projectTrackerSidebarByUser[user.id];
+<<<<<<< HEAD
     const initial =
       saved === undefined
         ? Boolean(user?.preferences?.sidebarCollapsed)
@@ -40,10 +66,18 @@ export default function AppShell({ active, children }) {
     setCollapsed(initial);
     document.documentElement.dataset.theme =
       user?.preferences?.theme || "light";
+=======
+    const initial = saved === undefined ? Boolean(user?.preferences?.sidebarCollapsed) : saved;
+    window.__projectTrackerSidebarByUser[user.id] = initial;
+    window.__projectTrackerLastSidebarCollapsed = initial;
+    setCollapsed(initial);
+    document.documentElement.dataset.theme = user?.preferences?.theme || 'light';
+>>>>>>> 0dca377 (Changes done)
   }, [user?.id, user?.preferences?.sidebarCollapsed, user?.preferences?.theme]);
 
   useEffect(() => {
     if (!loading && !user) {
+<<<<<<< HEAD
       window.location.replace("/login");
       return;
     }
@@ -55,6 +89,17 @@ export default function AppShell({ active, children }) {
     window.addEventListener("profile-updated", onProfileUpdated);
     return () =>
       window.removeEventListener("profile-updated", onProfileUpdated);
+=======
+      window.location.replace('/login');
+      return;
+    }
+    if (!user) {
+      return;
+    }
+    const onProfileUpdated = () => refreshWorkspace();
+    window.addEventListener('profile-updated', onProfileUpdated);
+    return () => window.removeEventListener('profile-updated', onProfileUpdated);
+>>>>>>> 0dca377 (Changes done)
   }, [user, loading, refreshWorkspace]);
 
   function toggleSidebar() {
@@ -63,9 +108,15 @@ export default function AppShell({ active, children }) {
     window.__projectTrackerSidebarByUser ||= {};
     window.__projectTrackerSidebarByUser[user.id] = next;
     window.__projectTrackerLastSidebarCollapsed = next;
+<<<<<<< HEAD
     fetch("/api/auth/me", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
+=======
+    fetch('/api/auth/me', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+>>>>>>> 0dca377 (Changes done)
       body: JSON.stringify({ preferences: { sidebarCollapsed: next } }),
     }).catch(() => {});
   }
@@ -73,6 +124,7 @@ export default function AppShell({ active, children }) {
   async function logout() {
     setLogoutBusy(true);
     try {
+<<<<<<< HEAD
       const response = await fetch("/api/auth/logout", { method: "POST" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || "Unable to log out.");
@@ -80,19 +132,35 @@ export default function AppShell({ active, children }) {
       window.location.href = "/login";
     } catch (error) {
       window.alert(error.message || "Unable to log out. Please try again.");
+=======
+      const response = await fetch('/api/auth/logout', { method: 'POST' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Unable to log out.');
+      announceAuthChange();
+      window.location.href = '/login';
+    } catch (error) {
+      window.alert(error.message || 'Unable to log out. Please try again.');
+>>>>>>> 0dca377 (Changes done)
       setLogoutBusy(false);
       setLogoutOpen(false);
     }
   }
 
   const initials = name
+<<<<<<< HEAD
     .split(" ")
     .map((part) => part[0])
     .join("")
+=======
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+>>>>>>> 0dca377 (Changes done)
     .slice(0, 2)
     .toUpperCase();
   const navItems = [
     {
+<<<<<<< HEAD
       href: "/dashboard",
       key: "dashboard",
       label: "Dashboard",
@@ -108,6 +176,23 @@ export default function AppShell({ active, children }) {
       href: "/settings",
       key: "settings",
       label: "Settings",
+=======
+      href: '/dashboard',
+      key: 'dashboard',
+      label: 'Dashboard',
+      Icon: LayoutDashboard,
+    },
+    {
+      href: '/projects',
+      key: 'projects',
+      label: 'Projects',
+      Icon: FolderKanban,
+    },
+    {
+      href: '/settings',
+      key: 'settings',
+      label: 'Settings',
+>>>>>>> 0dca377 (Changes done)
       Icon: SettingsIcon,
     },
   ];
@@ -122,6 +207,7 @@ export default function AppShell({ active, children }) {
     );
 
   return (
+<<<<<<< HEAD
     <div className={`app-shell ${collapsed ? "sidebar-collapsed" : ""}`}>
       <aside className="sidebar">
         <div className="sidebar-top-row">
@@ -130,6 +216,39 @@ export default function AppShell({ active, children }) {
             className="brand"
             aria-label="Project Tracker home"
           >
+=======
+    <div
+      className={`app-shell ${collapsed ? 'sidebar-collapsed' : ''} ${mobileMenuOpen ? 'mobile-menu-open' : ''}`}
+    >
+      <header className="mobile-topbar">
+        <Link href="/dashboard" className="mobile-brand" aria-label="Project Tracker home">
+          <span className="brand-mark">
+            <CheckSquare size={19} />
+          </span>
+          <span>Project Tracker</span>
+        </Link>
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          aria-label={mobileMenuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={mobileMenuOpen}
+        >
+          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </header>
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          className="mobile-nav-backdrop"
+          aria-label="Close navigation"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+      <aside className="sidebar">
+        <div className="sidebar-top-row">
+          <Link href="/dashboard" className="brand" aria-label="Project Tracker home">
+>>>>>>> 0dca377 (Changes done)
             <span className="brand-mark">
               <CheckSquare size={20} />
             </span>
@@ -138,8 +257,13 @@ export default function AppShell({ active, children }) {
           <button
             className="sidebar-toggle"
             onClick={toggleSidebar}
+<<<<<<< HEAD
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+=======
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+>>>>>>> 0dca377 (Changes done)
           >
             {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
           </button>
@@ -149,8 +273,14 @@ export default function AppShell({ active, children }) {
           {navItems.slice(0, 2).map(({ href, key, label, Icon }) => (
             <Link
               key={key}
+<<<<<<< HEAD
               className={`nav-link ${active === key ? "active" : ""}`}
               href={href}
+=======
+              className={`nav-link ${active === key ? 'active' : ''}`}
+              href={href}
+              onClick={() => setMobileMenuOpen(false)}
+>>>>>>> 0dca377 (Changes done)
               title={collapsed ? label : undefined}
               aria-label={label}
             >
@@ -165,9 +295,16 @@ export default function AppShell({ active, children }) {
         <p className="nav-caption settings-caption">PREFERENCES</p>
         <nav className="side-nav settings-nav" aria-label="Preferences">
           <Link
+<<<<<<< HEAD
             className={`nav-link ${active === "settings" ? "active" : ""}`}
             href="/settings"
             title={collapsed ? "Settings" : undefined}
+=======
+            className={`nav-link ${active === 'settings' ? 'active' : ''}`}
+            href="/settings"
+            onClick={() => setMobileMenuOpen(false)}
+            title={collapsed ? 'Settings' : undefined}
+>>>>>>> 0dca377 (Changes done)
             aria-label="Settings"
           >
             <SettingsIcon size={19} />
@@ -180,8 +317,16 @@ export default function AppShell({ active, children }) {
         <button
           type="button"
           className="nav-link logout-link"
+<<<<<<< HEAD
           onClick={() => setLogoutOpen(true)}
           title={collapsed ? "Logout" : undefined}
+=======
+          onClick={() => {
+            setMobileMenuOpen(false);
+            setLogoutOpen(true);
+          }}
+          title={collapsed ? 'Logout' : undefined}
+>>>>>>> 0dca377 (Changes done)
           aria-label="Logout"
         >
           <LogOut size={19} />
@@ -194,7 +339,11 @@ export default function AppShell({ active, children }) {
           {photo ? (
             <img className="avatar-photo" src={photo} alt="Profile" />
           ) : (
+<<<<<<< HEAD
             <div className="avatar">{initials || "SA"}</div>
+=======
+            <div className="avatar">{initials || 'SA'}</div>
+>>>>>>> 0dca377 (Changes done)
           )}
           <div className="sidebar-user-copy">
             <strong>{name}</strong>
